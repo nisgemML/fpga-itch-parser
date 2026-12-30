@@ -73,7 +73,7 @@ python3 -m venv ~/venv && ~/venv/bin/pip install -r scripts/requirements.txt    
 ./build/rtl/test_itch50_rtl /tmp/real_oracle.txt
 ```
 
-That takes every 100th supported message of the file (up to 200,000), with the hex bytes exactly as NASDAQ sent
+That takes every 2,000th supported message of the file (up to 200,000), with the hex bytes exactly as NASDAQ sent
 them and every expected value read from `itchfeed`'s parser, and runs the same RTL checks on them.
 
 The pipeline itself is checked without a real file: the 1,214 vectors framed as a NASDAQ-format file
@@ -111,4 +111,4 @@ An earlier sample from the same file (every 100th message, also 200,000 vectors)
 
 ## Related
 
-- [tick-to-trade](https://github.com/nisgemML/tick-to-trade) — a C++ pipeline whose ITCH 5.0 parser reads the same layout; its spec-accurate decoder replayed a real NASDAQ BX day (29.2M messages, zero anomalies)
+- [tick-to-trade](https://github.com/nisgemML/tick-to-trade) — a C++ pipeline whose ITCH 5.0 parser reads the same layout; it replays the same NASDAQ day and trades the same resting order as the exchange on 99.76% of 213,331 executions
